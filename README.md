@@ -46,7 +46,7 @@ flowchart TD
 - Distinguish design proposals from tested implementation.
 - Start with a modular monolith; distribute workloads only when necessary.
 
-## Planned repository layout
+## Repository layout
 
 ```text
 .
@@ -72,7 +72,7 @@ flowchart TD
 └── .github/workflows/
 ```
 
-The layout is a proposal; files and directories are added as implementation progresses.
+The foundation directories are scaffolds, not implemented engines. See [documentation index](docs/index.md), [architecture](ARCHITECTURE.md), and [roadmap](ROADMAP.md).
 
 ## Getting started
 
@@ -83,7 +83,14 @@ git clone https://github.com/mnxtr/Agent-harness-neb.git
 cd Agent-harness-neb
 ```
 
-The runtime package and installation commands are not yet available. Python is the proposed initial implementation language. Build, dependency and test commands will be documented when the corresponding files exist.
+Python 3.11+ is required for the initial package scaffold. Install and run the smoke test:
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+The package does not yet execute agents. CI is configured to run the smoke test; no production-readiness claim is made.
 
 ## Development roadmap
 
