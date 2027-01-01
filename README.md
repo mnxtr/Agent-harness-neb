@@ -2,7 +2,7 @@
 
 A model-agnostic agent execution runtime designed for governed, observable and recoverable AI workflows.
 
-> **Development status:** Early-stage architecture and documentation. This repository is being initialized. The architecture below is a proposed target, not a claim of implemented functionality.
+> **Development status:** Experimental in-process contracts and synthetic kernel prototype. The architecture below is the broader proposed target; the prototype is not a real desktop or production agent.
 
 ## Overview
 
@@ -72,7 +72,7 @@ flowchart TD
 └── .github/workflows/
 ```
 
-The foundation directories are scaffolds, not implemented engines. See [documentation index](docs/index.md), [architecture](ARCHITECTURE.md), and [roadmap](ROADMAP.md).
+The kernel, governance policy, SQLite event journal and mock desktop adapter have an experimental implementation; remaining engines are scaffolds. See [documentation index](docs/index.md), [architecture](ARCHITECTURE.md), and [roadmap](ROADMAP.md).
 
 ## Getting started
 
@@ -90,7 +90,15 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-The package does not yet execute agents. CI is configured to run the smoke test; no production-readiness claim is made.
+Run the synthetic, deterministic editor demo (no model, desktop, credentials, or network):
+
+```bash
+python -m neb.cli demo
+# Optional durable metadata journal:
+python -m neb.cli demo --journal neb-demo.sqlite
+```
+
+For a source checkout without packaging tools, use `PYTHONPATH=src python -m neb.cli demo` on Linux/macOS. See [RFC-002](docs/rfcs/RFC-002-synthetic-kernel.md) for boundaries and test evidence. CI runs the unit suite; remote CI and merge integration must still be verified.
 
 ## Development roadmap
 
