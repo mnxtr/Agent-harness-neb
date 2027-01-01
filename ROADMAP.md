@@ -35,3 +35,10 @@ MEW comparison remains blocked until repository access and reuse terms are confi
 - Validated locally: 38 unit tests, synthetic CLI demo and Python compilation (Python 3.12).
 - Still pending: review of RFC-001 and RFC-002, remote CI, normative wire contract, action-level durable identifiers, crash reconciliation/resume, hard timeouts and external adapter isolation.
 - This extends the contracts branch only; do not merge or release ahead of its prerequisite PRs.
+
+## Phase 03 — scoped desktop capability (prototype in review)
+- Read-only Windows foreground identity and UIA structural observation scoped to a trusted window/process.
+- Deny missing/stale scope and foreign children; no model-settable target, no live input actions.
+- Verified locally on Linux: 56 unit tests (18 new), compilation, synthetic CLI.
+- Prior push CI run 53176733364 failed at checkout; branch checkout plus exact event-SHA assertion and Linux/Windows matrix proposed in ADR-002. Remote verification pending.
+- Still required: actual Windows interactive test, action-scoped approval, hard timeout, isolation, safe real mutation and side-effect reconciliation. See RFC-003. Full Phase 03 exit gate is not met.
