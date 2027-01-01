@@ -29,3 +29,9 @@ Status: proposed sequencing; completion requires reviewed implementation and tes
 Start with pure, dependency-light contracts and tests; no external tool execution. Work may be reviewed in a stacked branch while foundation is pending, but cannot be released before foundation approval.
 
 MEW comparison remains blocked until repository access and reuse terms are confirmed. No MEW code is incorporated.
+
+## Phase 02 — synthetic kernel prototype (in review)
+- Implemented experimentally: bounded scripted execution, trusted capability registry, deny-by-default grants, mock desktop adapter, per-action/final verification and SQLite metadata journal with state replay.
+- Validated locally: 38 unit tests, synthetic CLI demo and Python compilation (Python 3.12).
+- Still pending: review of RFC-001 and RFC-002, remote CI, normative wire contract, action-level durable identifiers, crash reconciliation/resume, hard timeouts and external adapter isolation.
+- This extends the contracts branch only; do not merge or release ahead of its prerequisite PRs.
