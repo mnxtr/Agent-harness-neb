@@ -1,38 +1,34 @@
-# SPEC-001 — NEB-IR v1 contract primitives
+# SPEC-001 — NEB-IR v0.1
 
-Status: draft; initial implementation awaiting review and test evidence.
-Owner: unassigned
-Version: 0.1.0
-Date: 2027-01-01
+Status: proposed; not implemented or verified.
+Owner: unassigned.
 
-## Goals
-Provide immutable, validated in-process representations of task intent, resource ceilings, run identity, action proposals, capability metadata and lifecycle transition events. Use Python standard library only for this first increment. Wire serialization and JSON Schema are future work.
+## Scope
+Define a model-independent JSON task and action boundary. No model proposal grants authority.
 
-## Contracts
+## TaskSpec
+Required fields: schema_version (literal "0.1"), task_id (nonempty opaque identifier), objective (nonempty string), capability_ids (unique list of nonempty strings), budget (object).
+Budget requires max_steps, max_tool_calls and timeout_ms (positive integers). These are requested limits; the runtime must intersect them with trusted policy. Reject unknown fields and unsupported versions.
 
-| Type | Fields |
-| --- | --- |
-| Budget | max_model_calls, max_tool_calls (nonnegative integers), timeout_seconds (positive integer) |
-| TaskSpec | task_id, nonblank objective, budget, unique requested_capabilities tuple, schema_version |
-| RunSpec | run_id, task, schema_version |
-| CapabilitySpec | capability_id, effect (read_only or mutating), schema_version |
-| ActionSpec | action_id, run_id, capability_id, arguments_json, schema_version |
-| TransitionEvent | run_id, sequence (positive integer), previous, target, schema_version |
+## ActionSpec
+Required fields: schema_version, action_id, task_id, capability_id, arguments (JSON object). Arguments must additionally validate against the registered capability schema. Action identifiers are unique within a run; reuse with different payloads is rejected.
 
-Identifiers are ASCII, 1–128 characters, first character alphanumeric; remaining characters may also include underscore, period, colon and hyphen. Versioned types accept integer schema_version=1 only. Action arguments are canonicalized JSON objects, with duplicate keys and nonfinite numbers rejected. Canonicalization is Python-specific, not a cross-language signing format.
+## Authority
+Identity, granted capabilities, approvals and effective budgets are supplied by trusted runtime context, never inferred from TaskSpec or ActionSpec. Reject actions outside the task scope or effective grants. No dispatch before authorization and durable intent recording.
 
 ## Lifecycle
-created -> running, failed, cancelled
-running -> waiting_approval, verifying, failed, cancelled
-waiting_approval -> running, failed, cancelled
-verifying -> succeeded, failed, cancelled
-Terminal states have no outgoing transitions. Transition validity is structural only; verification evidence must be checked by the kernel. A positive event sequence is required; ordering, uniqueness and atomic state updates are persistence-layer responsibilities.
+Proposed run states: pending, running, waiting_approval, recovering, succeeded, failed, cancelled. Terminal states are immutable. Recovery reconciles uncertain external effects before retry. State transitions and event schemas require a separate specification.
 
-## Trust and non-goals
-Task capability requests never imply authorization. Capability metadata must come from a trusted registry; model output cannot select its own effect classification. The runtime must enforce budgets, approval, identity, capability argument schemas, payload limits and isolation. No external effects are executed here. No security or crash-recovery guarantees are implemented.
+## Compatibility
+Reject unsupported schema versions. No implicit migration. JSON serialization must reject nonfinite numbers and non-JSON values.
 
-## Acceptance
-Unit tests cover valid contracts, malformed identifiers and budgets, unsupported versions, duplicate capabilities, immutable tasks, invalid JSON, invalid transitions and terminal-state immutability. CI and review are required before acceptance.
+## Acceptance criteria
+- Valid task and action round-trip through JSON.
+- Missing, unknown and invalid fields are rejected.
+- Invalid budget values and duplicate capability IDs are rejected.
+- Unsupported schema versions are rejected.
+- Action arguments are validated against capability contracts before dispatch.
+- Task-supplied capabilities cannot expand trusted grants.
 
-## Open work
-Wire format and migration rules, tool input/output schemas, identity and policy context, event envelopes and durable ordering, verification receipts and resource accounting.
+## Open decisions
+Validation library, identifier format, event schema, approval binding, maximum payload sizes and migration policy require review.

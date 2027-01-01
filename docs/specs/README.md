@@ -1,5 +1,5 @@
 # Specifications
 
-- [SPEC-001 — NEB-IR v1 contract primitives](SPEC-001-neb-ir.md) (draft; first implementation pending verification)
+Proposed first contracts: task representation, runtime lifecycle, capability authorization, events and recovery. No normative specification has been accepted yet.
 
-Upcoming specifications: wire representation, capability authorization, event persistence and recovery. No normative specification has been accepted yet.
+- [SPEC-001 — NEB-IR v0.1](SPEC-001-neb-ir.md): proposed task and action contracts; pending review and implementation.
