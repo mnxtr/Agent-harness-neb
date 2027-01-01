@@ -2,7 +2,7 @@
 
 A model-agnostic agent execution runtime designed for governed, observable and recoverable AI workflows.
 
-> **Development status:** Experimental in-process contracts and synthetic kernel prototype. The architecture below is the broader proposed target; the prototype is not a real desktop or production agent.
+> **Development status:** Experimental in-process contracts, synthetic kernel prototype and scoped read-only Windows observation adapter. The architecture below is the broader proposed target; the prototype is not a real desktop or production agent.
 
 ## Overview
 
@@ -72,7 +72,7 @@ flowchart TD
 └── .github/workflows/
 ```
 
-The kernel, governance policy, SQLite event journal and mock desktop adapter have an experimental implementation; remaining engines are scaffolds. See [documentation index](docs/index.md), [architecture](ARCHITECTURE.md), and [roadmap](ROADMAP.md).
+The kernel, governance policy, SQLite event journal and mock desktop adapter have an experimental implementation; a scoped read-only Windows observation adapter is experimental; remaining engines are scaffolds. See [documentation index](docs/index.md), [architecture](ARCHITECTURE.md), and [roadmap](ROADMAP.md).
 
 ## Getting started
 
@@ -99,6 +99,17 @@ python -m neb.cli demo --journal neb-demo.sqlite
 ```
 
 For a source checkout without packaging tools, use `PYTHONPATH=src python -m neb.cli demo` on Linux/macOS. See [RFC-002](docs/rfcs/RFC-002-synthetic-kernel.md) for boundaries and test evidence. CI runs the unit suite; remote CI and merge integration must still be verified.
+
+## Windows observation prototype
+
+On an interactive Windows test VM only:
+
+```powershell
+python -m pip install -e ".[windows]"
+python examples/windows_observe.py
+```
+
+Click Inspect in the synthetic fixture. The adapter only returns bounded structural metadata from its approved foreground window. No clicks, typing, screenshots or real app mutation are exposed. See [RFC-003](docs/rfcs/RFC-003-scoped-desktop-observation.md). Linux tests use injectable fake providers; real Windows UIA behavior remains unverified.
 
 ## Development roadmap
 

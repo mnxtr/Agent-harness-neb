@@ -1,6 +1,6 @@
 # NEB architecture
 
-Status: proposed design; source directories are placeholders.
+Status: proposed overall design; synthetic kernel, journal, read-only scoped desktop observer, and in-process contracts are experimental prototypes.
 
 ## Boundaries
 Interfaces submit versioned task contracts to a deterministic kernel. Cognition proposes plans and actions. Governance validates identity, scope, budget and approvals before adapters execute. Context and knowledge supply scoped evidence; verification checks results before completion. The journal records transitions and checkpoints. Adaptation proposes changes through evaluation and review, never autonomous permission expansion.
